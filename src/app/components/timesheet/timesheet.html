@@ -1,0 +1,58 @@
+<div class="main-container">
+  <div class="cards">
+    <h2 *ngIf="department">{{ department.name }}</h2>
+    <mat-card class="input-employee">
+      <mat-form-field>
+        <input matInput [formControl]="employeeNameFC" placeholder="Employee Name" type="text" />
+        @if (employeeNameFC.hasError('duplicate')) {
+        <mat-error>Duplicate Name</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        class="add"
+        mat-mini-fab
+        color="primary"
+        (click)="addEmployee()"
+        [disabled]="employeeNameFC.invalid"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+
+      <!--<div>{{ employees | json }}</div>-->
+    </mat-card>
+
+    <mat-card class="hours">
+      <table>
+        <thead>
+          <th>Name</th>
+          @for (day of weekdays; track day) {
+          <th>{{ day | titlecase }}</th>
+          }
+          <th>Total Hours</th>
+          <th></th>
+        </thead>
+        <tbody>
+          @for (employee of employees; track employee.name; let i = $index) {
+          <tr>
+            <td>{{ employee.name }}</td>
+            @for (day of weekdays; track day) {
+            <td>
+              <input type="number" [id]="day" [(ngModel)]="employee[day]" class="hours-input" />
+            </td>
+            }
+            <td class="total-cell">{{ getTotalHours(employee) }}</td>
+            <td>
+              <button mat-icon-button (click)="deleteEmployee(employee, i)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+
+      <button mat-raised-button color="primary" class="submit" (click)="submit()">Submit</button>
+    </mat-card>
+  </div>
+</div>
